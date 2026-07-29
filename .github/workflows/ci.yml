@@ -2,17 +2,17 @@ name : CI - Train and Save the model
 
 on:
   push:
-    branches:[ main ]
+    branches : [ main ]
   pull_request:
-    branches:[ main ]
+    branches : [ main ]
 
 jobs:
   matrix-pip:
     name: Train and save the model
     runs-on : ubuntu-latest
     strategy:
-    matrix:
-      python : [3.12,3.13]
+      matrix:
+        python : [3.12,3.13]
     
     steps:
       - name : Checkout
