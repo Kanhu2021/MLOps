@@ -19,9 +19,9 @@ def main():
     y_pred = model.predict(X_test)
 
     ### saving the model
-    mkdir = os.makedirs("artifects",exist_ok=True)
-    model_path = os.path.join("artifects","model_v1.pkl")
-    with open (os.path.join("artifects","model_v1.pkl"),'wb') as f:
+    mkdir = os.makedirs("artifacts",exist_ok=True)
+    model_path = os.path.join("artifacts","model_v1.pkl")
+    with open (os.path.join("artifacts","model_v1.pkl"),'wb') as f:
         pickle.dump(model,f)
 
     print("model saved to",model_path)
@@ -29,7 +29,7 @@ def main():
     ### saving the metrics
     acc = accuracy_score(y_test,y_pred)
     metrics  = {"accuracy":float(acc)}
-    with open (os.path.join("artifects","metrics.json"),'w') as f:
+    with open (os.path.join("artifacts","metrics.json"),'w') as f:
         json.dump(metrics,f)
 
     print("metrics saved to metrics.json")
