@@ -5,6 +5,7 @@ from sklearn.metrics import accuracy_score
 import pickle
 import os
 import json
+from datetime import datetime
 
 def main():
     iris = load_iris()
@@ -18,10 +19,15 @@ def main():
     ## prediction
     y_pred = model.predict(X_test)
 
+    ### model name
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    model_filename = f"model_{timestamp}.pkl"
+
     ### saving the model
     mkdir = os.makedirs("artifacts",exist_ok=True)
-    model_path = os.path.join("artifacts","model_v1.pkl")
-    with open (os.path.join("artifacts","model_v1.pkl"),'wb') as f:
+    model_path = os.path.join("artifacts",model_filename)
+    with open (os.path.join("artifacts",model_filename),'wb') as f:
         pickle.dump(model,f)
 
     print("model saved to",model_path)
