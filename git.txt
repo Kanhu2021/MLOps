@@ -1,0 +1,18 @@
+git checkout -b feature/new_change
+git add .
+git commit -m "add new feature"
+git push origin feature/new_change
+
+
+-- command to execute via terminal for creating pr and merging
+
+gh pr create --title "Add New Feature" --body "This PR fixes the training loop metrics."
+gh pr status
+gh pr merge --merge --delete-branch
+
+
+--via terminal to delete the branch in github also
+
+git pull origin main
+git push origin --delete feature/run_model
+
