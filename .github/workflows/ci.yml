@@ -2,9 +2,9 @@ name : CI - Train and Save the model
 
 on:
   push:
-    branches:[main]
+    branches:[ main ]
   pull_request:
-    branches:[main]
+    branches:[ main ]
 
 jobs:
   matrix-pip:
